@@ -1,0 +1,6 @@
+.cart { max-width: 480px; margin: 48px auto; padding: 0 16px; }
+ul { list-style: none; padding: 0; }
+li { display: grid; grid-template-columns: 1fr 70px 70px auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ddd; }
+input { width: 56px; padding: 4px; font-size: 15px; }
+button { padding: 6px 10px; cursor: pointer; }
+.total { font-size: 18px; text-align: right; }
