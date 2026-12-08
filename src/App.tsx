@@ -17,15 +17,15 @@ export default function App() {
     <main className="cart">
       <h1>Your cart</h1>
       <ul>
-        {items.map((item, index) => (
-          <li key={index}>
+        {items.map((item) => (
+          <li key={item.id}>
             <span className="name">{item.name}</span>
-            <span className="price">{formatMoney(item.price)}</span>
+            <span className="price">{formatMoney(item.priceCents)}</span>
             <input
               type="number"
               min={1}
               aria-label={`${item.name} quantity`}
-              defaultValue={item.qty}
+              value={item.qty}
               onChange={(e) => setQty(item.id, Number(e.target.value))}
             />
             <button onClick={() => remove(item.id)}>Remove</button>
