@@ -13,16 +13,23 @@ npm test        # 2 tests fail at the start
 
 ## The bug report
 
-> "I changed Bread to 4 and then removed Milk. Now Bread says 1 and Eggs says 4, but the total
-> doesn't match what I see. The total also shows **$7.300000000000001**."
+> "I changed Bread to 4 and removed Milk. Now Bread says 1 and Eggs says 4, and the total doesn't match
+> those boxes. Also, prices show as $3.1 and $4.2, and after removing Milk the total once said
+> **$7.300000000000001**."
 
-Steps to reproduce:
+**Bug 1: quantities move to the wrong row**
 
-1. Start the app. The total is $9.79.
-2. Set **Bread** quantity to **4**.
+1. Start the app (total $9.79).
+2. Set **Bread** quantity to **4** (total $19.09).
 3. Click **Remove** on **Milk**.
-4. Expected: Bread 4, Eggs 1, and a total with two decimals.
-   Actual: the quantity boxes show the wrong numbers for their rows, and the total has a long tail of digits.
+4. Expected: Bread 4, Eggs 1, total $16.60.
+   Actual: the boxes show **Bread 1, Eggs 4**, while the total says **$16.6** (it still counts Bread 4, Eggs 1).
+
+**Bug 2: money is shown wrong**
+
+1. Reload the page. Bread and Eggs prices show **$3.1** and **$4.2**.
+2. Click **Remove** on **Milk**.
+3. Expected: total $7.30. Actual: **$7.300000000000001**.
 
 ## Your goal
 
